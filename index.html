@@ -365,7 +365,7 @@
   </div>
 </footer>
 
-<script src="agenda.js"></script>
+<script src="agenda.js?v=3"></script>
 <script>
 /* Reserva: se agenda.js não carregar (ex.: só o index.html foi aberto), usa esta cópia. */
 (function(){ if(window.STARTCAST) return;
@@ -700,7 +700,7 @@ window.STARTCAST = {
       if(!anon.checked && mail && !/^\S+@\S+\.\S+$/.test(mail)){ status('Esse e-mail não parece certo. Confira ou deixe em branco.', true); $('email').focus(); return; }
       if($('gotcha').value){ sucesso(); return; }              // robô: finge que enviou
       if(Date.now() - ultimo < 8000){ status('Aguarde alguns segundos antes de enviar de novo.', true); return; }
-      var ep = (C.contato||{}).endpoint;
+      var ep = (C.contato||{}).endpoint || 'https://formspree.io/f/xrpkqylv'; // reserva: funciona mesmo com um agenda.js antigo
       if(!ep){ status('O envio de mensagens ainda não está ativo neste site. Em breve você poderá nos escrever por aqui!', true); return; }
       var tipo = (f.querySelector('input[name=tipo]:checked')||{}).value || 'Mensagem';
       var dados = { tipo: tipo, mensagem: texto, identificacao: 'Anônimo', _subject: 'StartCast — nova mensagem: ' + tipo };
