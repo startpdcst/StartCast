@@ -26,6 +26,13 @@ window.STARTCAST = {
     apple: ""
   },
 
+  // Formulário "Fale conosco". Cole aqui o endereço do seu formulário no
+  // Formspree (gratuito), algo como "https://formspree.io/f/abcdwxyz".
+  // Enquanto estiver vazio, o formulário aparece mas ainda não envia.
+  contato: {
+    endpoint: "https://formspree.io/f/xrpkqylv"
+  },
+
   // ---------------------------------------------------------------
   // AGENDA DE PUBLICAÇÕES
   // data:     AAAA-MM-DD
