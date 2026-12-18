@@ -22,6 +22,7 @@ window.STARTCAST = {
   // Links das outras plataformas (deixe "" para não mostrar o botão)
   plataformas: {
     spotify: "https://open.spotify.com/show/2qyN9QB80qHKOor0IYktAv",
+    instagram: "https://www.instagram.com/start.pdcst/",
     deezer: "",
     apple: ""
   },
@@ -41,9 +42,12 @@ window.STARTCAST = {
   // especial: true para destacar com uma etiqueta (ex.: Natal)
   // tema:     "natal" (neve e enfeites) ou "anonovo" (fogos de artifício) — efeito ao passar o mouse / tocar.
   //           Se o título tiver "Natal" ou "Ano Novo", o tema é aplicado sozinho.
+  // video:    (opcional) link ou código do vídeo no YouTube, quando ele já estiver agendado lá.
+  //           A página mostra "Em breve" até a data e horário desta linha e depois "Mais recente".
+  //           Normalmente não precisa: a página já percebe sozinha vídeos agendados no YouTube.
   // ---------------------------------------------------------------
   agenda: [
-    { data: "2026-12-19", titulo: "Bate-papo com missionário" },
+    { data: "2026-12-19", titulo: "Bate-papo com missionário da janela 10/40" },
     { data: "2026-12-25", titulo: "Especial de Natal", especial: true, tema: "natal" },
     { data: "2027-01-01", titulo: "Especial de Ano Novo", especial: true, tema: "anonovo" }
   ]

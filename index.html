@@ -41,6 +41,11 @@
   nav.menu a.cta:hover{background:var(--red-d)}
   nav.menu a.cta.spotify{background:transparent;border:1px solid #1ed760;color:#fff;padding:7px 14px}
   nav.menu a.cta.spotify:hover{background:#1ed760;color:#06210f}
+  nav.menu a.cta.insta{display:inline-flex;align-items:center;gap:7px;background:transparent;border:1px solid #e1306c;color:#fff;padding:7px 14px}
+  nav.menu a.cta.insta:hover{background:#e1306c}
+  nav.menu a.cta.insta svg{width:16px;height:16px;flex:none}
+  @media (min-width:861px) and (max-width:1040px){nav.menu a.cta.insta span{display:none}nav.menu a.cta.insta{padding:7px 10px}}
+  @media (max-width:560px){nav.menu a.cta.insta span{display:none}nav.menu a.cta.insta{padding:7px 10px}}
   [hidden]{display:none!important}
 
   /* hero: banner escurecido ao fundo + logo por cima */
@@ -129,14 +134,39 @@
   .ep-body{padding:16px 18px 18px}
   .ep-body time{font-size:13px;color:var(--red);font-weight:600;letter-spacing:.04em}
   .ep-body h3{font:700 21px/1.2 var(--display);text-transform:none;letter-spacing:.01em;margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .tag.soon{background:#f5c542;color:#1a1400}
   .watch{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font:600 13px var(--body);color:var(--text)}
   .watch svg{width:14px;height:14px;fill:var(--red)}
   .ep:hover .watch{color:var(--red)}
   .more{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:36px}
   .stamp{margin-top:22px;font-size:13px;color:var(--muted);text-align:center}
 
+  /* bastidores */
+  #bastidores{border-top:1px solid var(--line)}
+  .gal-filter{display:flex;gap:8px;flex-wrap:wrap}
+  .gal-filter button{padding:9px 16px;border:1px solid #3a3a40;border-radius:999px;background:transparent;color:var(--muted);font:600 14px var(--body);cursor:pointer;transition:.15s}
+  .gal-filter button:hover{border-color:var(--red)}
+  .gal-filter button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+  .gallery{columns:3 260px;column-gap:14px}
+  .ph{display:block;position:relative;width:100%;margin:0 0 14px;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);cursor:zoom-in;break-inside:avoid;color:inherit;text-align:left;transition:border-color .2s}
+  .ph:hover{border-color:var(--red)}
+  .ph img{width:100%;height:auto;display:block;transition:transform .35s}
+  .ph:hover img{transform:scale(1.03)}
+  .ph .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent);font:600 14px/1.3 var(--body);color:#fff}
+  .ph .cat{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.25)}
+  .lb{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.94);display:grid;grid-template-rows:auto 1fr auto}
+  .lb-top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;color:var(--muted);font-size:14px}
+  .lb-stage{position:relative;display:grid;place-items:center;min-height:0;padding:0 64px}
+  .lb-stage img{max-width:100%;max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);object-fit:contain;border-radius:8px}
+  .lb-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;width:44px;height:44px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;font-family:var(--body)}
+  .lb-btn:hover{background:var(--red);border-color:var(--red)}
+  .lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%)}
+  .lb-prev{left:8px}.lb-next{right:8px}
+  .lb-cap{padding:12px 20px 22px;text-align:center;color:#e4e4e7;font-size:16px;min-height:64px}
+  .lb-cap small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+
   /* fale conosco */
-  #contato{border-top:1px solid var(--line)}
+  #contato{border-top:1px solid var(--line);background:var(--bg2)}
   .contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:start}
   .contact-info{display:grid;gap:14px}
   .contact-info div{padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
@@ -195,13 +225,19 @@
     header.top .wrap{gap:8px}
     section{padding:56px 0}
     .contact-grid{grid-template-columns:1fr}
+    .gallery{columns:2;column-gap:10px}
+    .ph{margin-bottom:10px;border-radius:10px}
+    .ph .cap{font-size:12px;padding:26px 10px 8px}
+    .lb-stage{padding:0 6px}
+    .lb-prev{left:4px}.lb-next{right:4px}
+    .lb-prev,.lb-next{width:40px;height:40px;background:rgba(0,0,0,.55)}
     .ident{grid-template-columns:1fr}
     form.contact{padding:18px}
     .next{grid-template-columns:64px 1fr;}
     .next .tag{grid-column:2;justify-self:start}
     .date-box{height:64px}
   }
-  @media (max-width:380px){
+  @media (max-width:440px){
     .brand{font-size:0;gap:0}
     .brand img{width:38px}
   }
@@ -216,9 +252,11 @@
     <nav class="menu" aria-label="Seções">
       <a href="#episodios">Episódios</a>
       <a href="#calendario">Calendário</a>
+      <a href="#bastidores">Bastidores</a>
       <a href="#contato">Fale conosco</a>
       <a class="cta" href="https://www.youtube.com/@startpdcst" data-canal target="_blank" rel="noopener">YouTube</a>
       <a class="cta spotify" href="https://open.spotify.com/show/2qyN9QB80qHKOor0IYktAv" data-spotify target="_blank" rel="noopener">Spotify</a>
+      <a class="cta insta" href="https://www.instagram.com/start.pdcst/" data-instagram target="_blank" rel="noopener" aria-label="Instagram do StartCast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><span>Instagram</span></a>
     </nav>
   </div>
 </header>
@@ -286,6 +324,21 @@
           <div class="legend"><span><i></i>Próximo episódio</span><span><i class="d"></i>Episódio publicado</span></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="bastidores">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2>Nos <span>bastidores</span></h2>
+          <p>Veja como são as gravações, o estúdio e os convidados que passam pelo StartCast.</p>
+        </div>
+        <div class="gal-filter" id="gal-filter" role="group" aria-label="Filtrar fotos" hidden></div>
+      </div>
+      <div class="gallery" id="gallery"></div>
+      <div class="empty" id="gal-empty" hidden>Em breve, fotos das nossas gravações, do estúdio e dos convidados. Volte aqui!</div>
+      <div class="more"><button class="btn ghost" id="gal-more" type="button" hidden>Ver mais fotos</button></div>
     </div>
   </section>
 
@@ -365,7 +418,17 @@
   </div>
 </footer>
 
-<script src="agenda.js?v=3"></script>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <div class="lb-top"><span id="lb-count"></span><button type="button" class="lb-btn" id="lb-close" aria-label="Fechar">&#10005;</button></div>
+  <div class="lb-stage">
+    <button type="button" class="lb-btn lb-prev" id="lb-prev" aria-label="Foto anterior">&#8249;</button>
+    <img id="lb-img" alt="">
+    <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Próxima foto">&#8250;</button>
+  </div>
+  <div class="lb-cap" id="lb-cap" aria-live="polite"></div>
+</div>
+
+<script src="agenda.js?v=4"></script>
 <script>
 /* Reserva: se agenda.js não carregar (ex.: só o index.html foi aberto), usa esta cópia. */
 (function(){ if(window.STARTCAST) return;
@@ -380,6 +443,7 @@ window.STARTCAST = {
 
   plataformas: {
     spotify: "https://open.spotify.com/show/2qyN9QB80qHKOor0IYktAv",
+    instagram: "https://www.instagram.com/start.pdcst/",
     deezer: "",
     apple: ""
   },
@@ -389,7 +453,7 @@ window.STARTCAST = {
   },
 
   agenda: [
-    { data: "2026-12-19", titulo: "Bate-papo com missionário" },
+    { data: "2026-12-19", titulo: "Bate-papo com missionário da janela 10/40" },
     { data: "2026-12-25", titulo: "Especial de Natal", especial: true, tema: "natal" },
     { data: "2027-01-01", titulo: "Especial de Ano Novo", especial: true, tema: "anonovo" }
   ]
@@ -410,12 +474,12 @@ window.STARTCAST = {
   function el(tag, cls, text){var e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e}
 
   document.querySelectorAll('[data-canal]').forEach(function(a){a.href = C.canal || '#'});
-  document.querySelectorAll('[data-spotify]').forEach(function(a){ var u = (C.plataformas||{}).spotify; if(u){ a.href = u; } else { a.hidden = true; } });
+  ['spotify','instagram'].forEach(function(k){ document.querySelectorAll('[data-'+k+']').forEach(function(a){ var u = (C.plataformas||{})[k]; if(u){ a.href = u; } else { a.hidden = true; } }); });
   document.querySelectorAll('[data-canal-videos]').forEach(function(a){a.href = (C.canal || '#').replace(/\/$/,'') + '/videos'});
   $('year').textContent = new Date().getFullYear();
 
   /* plataformas */
-  var P = C.plataformas || {}, nomes = {spotify:'Spotify',deezer:'Deezer',apple:'Apple Podcasts'};
+  var P = C.plataformas || {}, nomes = {spotify:'Spotify',instagram:'Instagram',deezer:'Deezer',apple:'Apple Podcasts'};
   var plats = $('plats');
   var yt = el('a',null,'YouTube'); yt.href=C.canal||'#'; yt.target='_blank'; yt.rel='noopener'; plats.appendChild(yt);
   Object.keys(nomes).forEach(function(k){ if(P[k]){var a=el('a',null,nomes[k]); a.href=P[k]; a.target='_blank'; a.rel='noopener'; plats.appendChild(a)} });
@@ -576,6 +640,9 @@ window.STARTCAST = {
     var d = new Date(new Date(iso).getTime() - 3*3600e3);
     return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate());
   }
+  function dataEp(e){ return e.scheduledAt || e.published; }            // data que vale para exibir e ordenar
+  function emBreve(e){ return !!e.scheduledAt && new Date(e.scheduledAt).getTime() > Date.now(); }
+  function horaBR(iso){ var d = new Date(new Date(iso).getTime() - 3*3600e3), h = d.getUTCHours(), m = d.getUTCMinutes(); return m ? h+'h'+pad(m) : h+'h'; }
   function dataLonga(iso){
     var p = diaBR(iso).split('-');
     return +p[2]+' de '+MESES[+p[1]-1]+' de '+p[0];
@@ -590,29 +657,34 @@ window.STARTCAST = {
   function render(){
     var grid = $('eps'); grid.textContent='';
     var lst = todos.filter(function(e){return !termo || norm(e.title).indexOf(termo)>-1});
-    lst.sort(function(a,b){return ordem==='desc' ? (a.published<b.published?1:-1) : (a.published>b.published?1:-1)});
-    var maisNovo = todos.length ? todos.reduce(function(m,e){return e.published>m.published?e:m}).id : '';
+    lst.sort(function(a,b){var x=dataEp(a), y=dataEp(b); return ordem==='desc' ? (x<y?1:-1) : (x>y?1:-1)});
+    var lancados = todos.filter(function(e){return !emBreve(e)});
+    var maisNovo = lancados.length ? lancados.reduce(function(m,e){return dataEp(e)>dataEp(m)?e:m}).id : '';
     lst.slice(0,visiveis).forEach(function(e){
       var a = el('a','ep'); a.href='https://www.youtube.com/watch?v='+encodeURIComponent(e.id); a.target='_blank'; a.rel='noopener';
       var th = el('div','thumb'), img = el('img'); img.loading='lazy'; img.alt='';
       img.src='https://i.ytimg.com/vi/'+encodeURIComponent(e.id)+'/hqdefault.jpg';
       th.appendChild(img);
       var pl = el('div','play'); pl.innerHTML = '<i>'+PLAY+'</i>'; th.appendChild(pl);
-      if(e.id===maisNovo && ordem==='desc' && !termo){ var n=el('span','tag new','Mais recente'); th.appendChild(n); }
+      var brev = emBreve(e);
+      if(brev){ th.appendChild(el('span','tag new soon','Em breve')); }
+      else if(e.id===maisNovo && ordem==='desc' && !termo){ var n=el('span','tag new','Mais recente'); th.appendChild(n); }
       if(e.duration){ th.appendChild(el('span','dur',dur(e.duration))); }
       var b = el('div','ep-body');
-      var t = el('time',null,dataLonga(e.published)); t.dateTime = diaBR(e.published);
+      var t = el('time',null,dataLonga(dataEp(e)) + (brev ? ' · estreia às '+horaBR(dataEp(e)) : '')); t.dateTime = diaBR(dataEp(e));
       b.appendChild(t); b.appendChild(el('h3',null,e.title));
-      var w = el('span','watch'); w.innerHTML = PLAY; w.appendChild(document.createTextNode('Assistir no YouTube')); b.appendChild(w);
-      a.setAttribute('aria-label','Assistir no YouTube: '+e.title);
+      var w = el('span','watch'); w.innerHTML = PLAY; w.appendChild(document.createTextNode(brev ? 'Ver a estreia no YouTube' : 'Assistir no YouTube')); b.appendChild(w);
+      a.setAttribute('aria-label',(brev ? 'Estreia em breve no YouTube: ' : 'Assistir no YouTube: ')+e.title);
       a.appendChild(th); a.appendChild(b); grid.appendChild(a);
     });
     if(!lst.length){
       grid.appendChild(el('div','empty', todos.length ? 'Nenhum episódio encontrado para essa busca.' : 'Os episódios aparecerão aqui em breve. Enquanto isso, assista direto no nosso canal do YouTube!'));
     }
     $('more').hidden = lst.length <= visiveis;
+    var nb = todos.length - lancados.length;
     $('count').textContent = todos.length
-      ? (termo ? lst.length+' de '+todos.length+' episódios' : todos.length+(todos.length===1?' episódio publicado':' episódios publicados')+'. Clique para assistir no YouTube.')
+      ? (termo ? lst.length+' de '+todos.length+' episódios'
+         : (lancados.length ? lancados.length+(lancados.length===1?' episódio publicado':' episódios publicados')+(nb?' · '+nb+' em breve':'') : nb+' em breve')+'. Clique para assistir no YouTube.')
       : 'Nenhum episódio carregado ainda.';
   }
 
@@ -620,14 +692,34 @@ window.STARTCAST = {
   $('order').addEventListener('change', function(e){ordem=e.target.value; visiveis=12; render()});
   $('more').addEventListener('click', function(){visiveis+=12; render()});
 
+  function idDoVideo(v){
+    v = String(v||'');
+    var m = v.match(/[?&]v=([\w-]{11})/) || v.match(/youtu\.be\/([\w-]{11})/) || v.match(/(?:live|shorts|embed)\/([\w-]{11})/) || v.match(/^([\w-]{11})$/);
+    return m ? m[1] : '';
+  }
+  // Linha da agenda com "video": marca esse vídeo como estreia agendada (ou o cria, se o feed ainda não o mostra).
+  function vincularAgenda(){
+    agenda.forEach(function(a){
+      var id = idDoVideo(a.video); if(!id) return;
+      var ep = todos.filter(function(x){return x.id===id})[0];
+      if(!ep){ ep = {id:id, title:a.titulo||'Novo episódio', published:a.quando.toISOString(), duration:0}; todos.push(ep); }
+      if(!ep.scheduledAt) ep.scheduledAt = a.quando.toISOString();
+    });
+  }
+  function recalcPub(){ pubSet = {}; todos.forEach(function(e){ if(!emBreve(e)) pubSet[diaBR(dataEp(e))] = 1; }); }
+  var estadoBreve = '';
+  function assinatura(){ return todos.map(function(e){return emBreve(e)?1:0}).join(''); }
+  // se a página ficar aberta na hora da estreia, troca "Em breve" por "Mais recente" sozinha
+  setInterval(function(){ var s = assinatura(); if(todos.length && s!==estadoBreve){ estadoBreve = s; recalcPub(); render(); drawMonth(); } }, 30000);
   function aplicar(lista, atualizadoEm){
     var min = (C.duracaoMinimaMin||0)*60;
     todos = lista.filter(function(e){return e.id && (!min || !e.duration || e.duration>=min)});
-    pubSet = {};
-    todos.forEach(function(e){pubSet[diaBR(e.published)] = 1});
+    vincularAgenda();
+    recalcPub();
     if(atualizadoEm){
       $('stamp').textContent = 'Lista atualizada automaticamente em '+new Date(atualizadoEm).toLocaleDateString('pt-BR')+'.';
     }
+    estadoBreve = assinatura();
     render(); drawMonth();
   }
   // Reserva: se a lista automática ainda estiver vazia, busca direto o feed do canal.
@@ -672,6 +764,102 @@ window.STARTCAST = {
   }
   $('prev').addEventListener('click', function(){mes = new Date(mes.getFullYear(), mes.getMonth()-1, 1); drawMonth()});
   $('next').addEventListener('click', function(){mes = new Date(mes.getFullYear(), mes.getMonth()+1, 1); drawMonth()});
+  /* ---------- bastidores (galeria de fotos) ---------- */
+  (function(){
+    if(!$('bastidores')) return;
+    var NOMES = {bastidores:'Bastidores', convidados:'Convidados'};
+    var fotos = [], filtro = 'todas', visG = 12, atual = [], idx = 0, voltarFoco = null, temDuas = false;
+    var grid = $('gallery'), vazio = $('gal-empty'), maisBtn = $('gal-more'), filtroBox = $('gal-filter');
+    var lb = $('lb'), lbImg = $('lb-img'), lbCap = $('lb-cap'), lbCount = $('lb-count');
+
+    function dataCurta(s){ var p = s.split('-'); return +p[2]+' de '+MESES[+p[1]-1]+' de '+p[0]; }
+
+    function desenhar(){
+      grid.textContent = '';
+      atual = fotos.filter(function(f){ return filtro==='todas' || f.cat===filtro; });
+      atual.slice(0, visG).forEach(function(f, i){
+        var b = el('button','ph'); b.type = 'button';
+        b.setAttribute('aria-label', 'Ampliar foto' + (f.caption ? ': '+f.caption : ''));
+        var img = el('img'); img.src = f.thumb; img.width = f.w; img.height = f.h; img.loading = 'lazy'; img.decoding = 'async';
+        img.alt = f.caption || ('Foto — '+(NOMES[f.cat]||'StartCast'));
+        b.appendChild(img);
+        if(filtro==='todas' && temDuas) b.appendChild(el('span','tag cat',NOMES[f.cat]||''));
+        if(f.caption) b.appendChild(el('span','cap',f.caption));
+        b.addEventListener('click', function(){ abrir(i, b); });
+        grid.appendChild(b);
+      });
+      maisBtn.hidden = atual.length <= visG;
+    }
+    maisBtn.addEventListener('click', function(){ visG += 12; desenhar(); });
+
+    function montarFiltro(){
+      var cats = ['bastidores','convidados'].filter(function(c){ return fotos.some(function(f){ return f.cat===c; }); });
+      temDuas = cats.length > 1;
+      if(!temDuas){ filtroBox.hidden = true; return; }
+      filtroBox.hidden = false; filtroBox.textContent = '';
+      [['todas','Todas']].concat(cats.map(function(c){ return [c, NOMES[c]]; })).forEach(function(par){
+        var b = el('button', null, par[1]); b.type = 'button'; b.setAttribute('aria-pressed', String(par[0]===filtro));
+        b.addEventListener('click', function(){
+          filtro = par[0]; visG = 12;
+          Array.prototype.forEach.call(filtroBox.children, function(x){ x.setAttribute('aria-pressed','false'); });
+          b.setAttribute('aria-pressed','true'); desenhar();
+        });
+        filtroBox.appendChild(b);
+      });
+    }
+
+    /* visualizador ampliado */
+    function mostrar(){
+      var f = atual[idx]; if(!f) return;
+      lbImg.src = f.src; lbImg.alt = f.caption || 'Foto do StartCast';
+      lbCap.textContent = '';
+      lbCap.appendChild(document.createTextNode(f.caption || ''));
+      var meta = [NOMES[f.cat], f.date ? dataCurta(f.date) : ''].filter(Boolean).join(' · ');
+      if(meta) lbCap.appendChild(el('small', null, meta));
+      lbCount.textContent = (idx+1) + ' / ' + atual.length;
+      var uma = atual.length < 2; $('lb-prev').hidden = uma; $('lb-next').hidden = uma;
+      [idx-1, idx+1].forEach(function(j){ if(atual[j]){ var p = new Image(); p.src = atual[j].src; } });
+    }
+    function abrir(i, origem){
+      idx = i; voltarFoco = origem; mostrar();
+      lb.hidden = false; document.body.style.overflow = 'hidden'; $('lb-close').focus();
+    }
+    function fechar(){
+      lb.hidden = true; document.body.style.overflow = ''; lbImg.removeAttribute('src');
+      if(voltarFoco && voltarFoco.focus) voltarFoco.focus();
+    }
+    function ir(d){ if(atual.length < 2) return; idx = (idx + d + atual.length) % atual.length; mostrar(); }
+    $('lb-close').addEventListener('click', fechar);
+    $('lb-prev').addEventListener('click', function(){ ir(-1); });
+    $('lb-next').addEventListener('click', function(){ ir(1); });
+    lb.addEventListener('click', function(e){ if(e.target===lb || e.target.classList.contains('lb-stage')) fechar(); });
+    document.addEventListener('keydown', function(e){
+      if(lb.hidden) return;
+      if(e.key==='Escape'){ fechar(); }
+      else if(e.key==='ArrowLeft'){ ir(-1); }
+      else if(e.key==='ArrowRight'){ ir(1); }
+      else if(e.key==='Tab'){
+        var bs = [$('lb-close'), $('lb-prev'), $('lb-next')].filter(function(x){ return !x.hidden; });
+        var i = bs.indexOf(document.activeElement);
+        e.preventDefault(); bs[(i + (e.shiftKey ? -1 : 1) + bs.length) % bs.length].focus();
+      }
+    });
+    var tx = 0, ty = 0;
+    lb.addEventListener('touchstart', function(e){ tx = e.changedTouches[0].clientX; ty = e.changedTouches[0].clientY; }, {passive:true});
+    lb.addEventListener('touchend', function(e){
+      var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+      if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)*1.5) ir(dx < 0 ? 1 : -1);
+    }, {passive:true});
+
+    fetch('galeria.json?d='+hojeStr, {cache:'no-cache'}).then(function(r){ return r.json(); })
+      .then(function(j){ fotos = (j.fotos||[]).filter(function(f){ return f && f.thumb && f.src; }); })
+      .catch(function(){ fotos = []; })
+      .then(function(){
+        if(!fotos.length){ vazio.hidden = false; return; }
+        montarFiltro(); desenhar();
+      });
+  })();
+
   /* ---------- fale conosco ---------- */
   (function(){
     var f = $('form'); if(!f) return;
